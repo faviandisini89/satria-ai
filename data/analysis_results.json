@@ -1,0 +1,881 @@
+{
+ "validation": {
+  "rows": 190,
+  "provinces": 38,
+  "years": [
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "n_missing": 0,
+  "ln_vs_log_raw_max_abs_diff": 4.980178047730988e-09,
+  "unmapped_provinces": [],
+  "duplicate_prov_year": 0,
+  "ipm_min": 54.43
+ },
+ "flags": {
+  "salinan_induk_rows": 12,
+  "salinan_induk_gini_identical": 11,
+  "gini_2022_ragu_provinces": [
+   "Gorontalo",
+   "Kalimantan Timur",
+   "Kalimantan Utara",
+   "Maluku Utara",
+   "Nusa Tenggara Barat",
+   "Sulawesi Barat",
+   "Sulawesi Tengah",
+   "Sulawesi Utara"
+  ],
+  "ump_ragu_rows": [
+   [
+    2021,
+    "Aceh"
+   ],
+   [
+    2021,
+    "Sumatera Utara"
+   ],
+   [
+    2021,
+    "Sumatera Barat"
+   ],
+   [
+    2024,
+    "Papua Barat Daya"
+   ],
+   [
+    2024,
+    "Papua Pegunungan"
+   ]
+  ],
+  "wilayah_lama_rows": 6
+ },
+ "gates": [
+  {
+   "gate": "G1 structure 38 provinces x 5 years, no duplicate province-year",
+   "level": "hard",
+   "pass": true
+  },
+  {
+   "gate": "G2 numeric indicators, zero missing",
+   "level": "hard",
+   "pass": true
+  },
+  {
+   "gate": "G3 plausible ranges (IPM 30-100, TPT 0-30, TPAK 40-100, RLS 0-15, Gini 15-60)",
+   "level": "hard",
+   "pass": true
+  },
+  {
+   "gate": "G4 LN_UMP equals ln(UMP) within 1e-6",
+   "level": "hard",
+   "pass": true
+  },
+  {
+   "gate": "G5 every province mapped to an island (no silent default)",
+   "level": "hard",
+   "pass": true
+  },
+  {
+   "gate": "G6 copied-from-parent rows detected == 12",
+   "level": "warn",
+   "pass": true
+  },
+  {
+   "gate": "G7 robust-z > 6 jumps outside known flags/2024 break (manual review)",
+   "level": "warn",
+   "pass": false
+  }
+ ],
+ "sets": {
+  "A_all": 190,
+  "B_main": 178,
+  "C_2025": 38
+ },
+ "national_mean": {
+  "TPT": {
+   "2021": 5.39,
+   "2022": 5.02,
+   "2023": 4.72,
+   "2024": 4.37,
+   "2025": 4.43
+  },
+  "IPM": {
+   "2021": 71.48,
+   "2022": 72.1,
+   "2023": 72.76,
+   "2024": 73.5,
+   "2025": 74.25
+  },
+  "RLS": {
+   "2021": 8.53,
+   "2022": 8.67,
+   "2023": 8.76,
+   "2024": 8.84,
+   "2025": 9.03
+  },
+  "UMP": {
+   "2021": 2800365.88,
+   "2022": 2804025.38,
+   "2023": 3007068.62,
+   "2024": 3113359.85,
+   "2025": 3315761.65
+  },
+  "GINI": {
+   "2021": 35.34,
+   "2022": 35.07,
+   "2023": 34.83,
+   "2024": 34.11,
+   "2025": 33.57
+  }
+ },
+ "skew_outliers_2025": {
+  "TPT": {
+   "skew": 0.193,
+   "n_abs_z_gt_2": 2,
+   "iqr_outliers": []
+  },
+  "IPM": {
+   "skew": -1.519,
+   "n_abs_z_gt_2": 3,
+   "iqr_outliers": [
+    "DKI Jakarta",
+    "DI. Yogyakarta",
+    "Papua Tengah",
+    "Papua Pegunungan"
+   ]
+  },
+  "RLS": {
+   "skew": -1.468,
+   "n_abs_z_gt_2": 3,
+   "iqr_outliers": [
+    "Papua Tengah",
+    "Papua Pegunungan"
+   ]
+  },
+  "TPAK": {
+   "skew": 1.774,
+   "n_abs_z_gt_2": 1,
+   "iqr_outliers": [
+    "Papua Tengah",
+    "Papua Pegunungan"
+   ]
+  },
+  "UMP": {
+   "skew": 0.521,
+   "n_abs_z_gt_2": 1,
+   "iqr_outliers": [
+    "DKI Jakarta"
+   ]
+  },
+  "LN_UMP": {
+   "skew": -0.123,
+   "n_abs_z_gt_2": 1,
+   "iqr_outliers": [
+    "DKI Jakarta"
+   ]
+  },
+  "GINI": {
+   "skew": 0.163,
+   "n_abs_z_gt_2": 2,
+   "iqr_outliers": []
+  }
+ },
+ "kmo_5_2025": {
+  "kmo": 0.6662226881125027,
+  "kmo_per_var": {
+   "TPT": 0.745,
+   "IPM": 0.592,
+   "RLS": 0.641,
+   "TPAK": 0.836,
+   "LN_UMP": 0.295
+  },
+  "bartlett_chi2": 113.35948714191471,
+  "bartlett_df": 10,
+  "bartlett_p": 0.0
+ },
+ "kmo_5_panelB": {
+  "kmo": 0.6393261294169673,
+  "kmo_per_var": {
+   "TPT": 0.774,
+   "IPM": 0.578,
+   "RLS": 0.607,
+   "TPAK": 0.751,
+   "LN_UMP": 0.299
+  },
+  "bartlett_chi2": 435.1098733294366,
+  "bartlett_df": 10,
+  "bartlett_p": 0.0
+ },
+ "pca5_2025": {
+  "evr": [
+   0.5861,
+   0.2378,
+   0.1062,
+   0.0552,
+   0.0146
+  ],
+  "evr2": 0.8239244012126525,
+  "loadings": {
+   "PC1": {
+    "TPT": 0.431,
+    "IPM": 0.499,
+    "RLS": 0.546,
+    "TPAK": -0.514,
+    "LN_UMP": 0.05
+   },
+   "PC2": {
+    "TPT": 0.33,
+    "IPM": -0.361,
+    "RLS": -0.146,
+    "TPAK": -0.147,
+    "LN_UMP": 0.847
+   }
+  }
+ },
+ "pca5_panelB": {
+  "evr": [
+   0.5552,
+   0.2026,
+   0.1495,
+   0.0703,
+   0.0224
+  ],
+  "evr2": 0.7578371378133161,
+  "loadings": {
+   "PC1": {
+    "TPT": 0.447,
+    "IPM": 0.489,
+    "RLS": 0.548,
+    "TPAK": -0.491,
+    "LN_UMP": 0.143
+   },
+   "PC2": {
+    "TPT": 0.008,
+    "IPM": -0.323,
+    "RLS": -0.082,
+    "TPAK": -0.135,
+    "LN_UMP": 0.933
+   }
+  }
+ },
+ "pca5_panelA": {
+  "evr": [
+   0.5637,
+   0.2103,
+   0.1397,
+   0.0672,
+   0.0191
+  ],
+  "evr2": 0.7740017254767507,
+  "loadings": {
+   "PC1": {
+    "TPT": 0.441,
+    "IPM": 0.505,
+    "RLS": 0.547,
+    "TPAK": -0.5,
+    "LN_UMP": 0.039
+   },
+   "PC2": {
+    "TPT": 0.123,
+    "IPM": -0.276,
+    "RLS": -0.032,
+    "TPAK": -0.133,
+    "LN_UMP": 0.943
+   }
+  }
+ },
+ "pca6_2025": {
+  "evr": [
+   0.4898,
+   0.1986,
+   0.1744,
+   0.0876,
+   0.0378,
+   0.0119
+  ],
+  "evr2": 0.6883668582044985,
+  "loadings": {
+   "PC1": {
+    "TPT": 0.433,
+    "IPM": 0.5,
+    "RLS": 0.545,
+    "TPAK": -0.509,
+    "LN_UMP": 0.049,
+    "GINI": 0.065
+   },
+   "PC2": {
+    "TPT": 0.312,
+    "IPM": -0.358,
+    "RLS": -0.14,
+    "TPAK": -0.171,
+    "LN_UMP": 0.843,
+    "GINI": -0.124
+   }
+  }
+ },
+ "pca6_panelB": {
+  "evr": [
+   0.4628,
+   0.1989,
+   0.1432,
+   0.1243,
+   0.0523,
+   0.0185
+  ],
+  "evr2": 0.6616554544807465,
+  "loadings": {
+   "PC1": {
+    "TPT": 0.447,
+    "IPM": 0.489,
+    "RLS": 0.548,
+    "TPAK": -0.49,
+    "LN_UMP": 0.141,
+    "GINI": 0.016
+   },
+   "PC2": {
+    "TPT": 0.091,
+    "IPM": 0.227,
+    "RLS": 0.03,
+    "TPAK": 0.186,
+    "LN_UMP": -0.625,
+    "GINI": 0.717
+   }
+  }
+ },
+ "pca_user_script_equiv_panelA_5var_pc1_pct": 56.37,
+ "raw_vs_ln_ump_index": {
+  "pc1_pct_raw": 56.41,
+  "pc1_pct_ln": 56.37,
+  "spearman_scores": 0.9999
+ },
+ "kmo_4_2025_without_ump": {
+  "kmo": 0.6918845044945522,
+  "bartlett_chi2": 105.2971010310133
+ },
+ "corr_ipm_rls_2025": 0.897,
+ "itpk_2025_top5": [
+  [
+   "DKI Jakarta",
+   93.5
+  ],
+  [
+   "Kepulauan Riau",
+   82.0
+  ],
+  [
+   "Papua",
+   77.7
+  ],
+  [
+   "Sulawesi Utara",
+   73.0
+  ],
+  [
+   "Banten",
+   70.4
+  ]
+ ],
+ "itpk_2025_bottom3": [
+  [
+   "Nusa Tenggara Timur",
+   33.2
+  ],
+  [
+   "Papua Tengah",
+   31.2
+  ],
+  [
+   "Papua Pegunungan",
+   6.4
+  ]
+ ],
+ "itpk_vs_pc1_5var_spearman_2025": 0.95,
+ "itpk_sensitivity": {
+  "rho_mean": 0.997,
+  "rho_min": 0.989,
+  "top5_overlap_mean": 4.996,
+  "equal_weights_rho": 0.965
+ },
+ "kmeans_6var": {
+  "silhouette": {
+   "2": 0.554,
+   "3": 0.274,
+   "4": 0.266,
+   "5": 0.256,
+   "6": 0.256
+  },
+  "stability_ari": {
+   "3": 0.427,
+   "4": 0.59,
+   "5": 0.538
+  },
+  "k4_sizes": [
+   16,
+   11,
+   9,
+   2
+  ]
+ },
+ "kmeans_5var": {
+  "silhouette": {
+   "2": 0.608,
+   "3": 0.289,
+   "4": 0.305,
+   "5": 0.304,
+   "6": 0.267
+  },
+  "stability_ari": {
+   "3": 0.541,
+   "4": 0.691,
+   "5": 0.728
+  },
+  "k4_sizes": [
+   17,
+   12,
+   7,
+   2
+  ]
+ },
+ "kmeans_5v6_ari": 0.315,
+ "island_vs_kmeans": {
+  "ari_island_vs_kmeans4_6var": 0.163,
+  "silhouette_island_partition_6var": -0.107,
+  "silhouette_kmeans4_6var": 0.266,
+  "eta2_itpk_island": 0.154,
+  "eta2_itpk_kmeans4": 0.744
+ },
+ "kw_gini_by_kmeans5var_2025": {
+  "H": 4.888718126900269,
+  "p": 0.18012947758639528,
+  "n": 38,
+  "k": 4,
+  "epsilon2": 0.1321275169432505
+ },
+ "kw_itpk_by_kmeans6var_2025_circular": {
+  "H": 26.37866008260744,
+  "p": 7.945641662742587e-06,
+  "n": 38,
+  "k": 4,
+  "epsilon2": 0.7129367589893902
+ },
+ "kmeans4_6var_clusters": {
+  "0": {
+   "n": 16,
+   "members": [
+    "Aceh",
+    "Bangka Belitung",
+    "Jambi",
+    "Kalimantan Barat",
+    "Kalimantan Selatan",
+    "Kalimantan Tengah",
+    "Kalimantan Timur",
+    "Kalimantan Utara",
+    "Lampung",
+    "Maluku",
+    "Maluku Utara",
+    "Riau",
+    "Sulawesi Tengah",
+    "Sumatera Barat",
+    "Sumatera Selatan",
+    "Sumatera Utara"
+   ],
+   "mean": {
+    "TPT": 4.44,
+    "RLS": 9.31,
+    "IPM": 75.08,
+    "TPAK": 68.66,
+    "UMP": 3333699.78,
+    "GINI": 28.96,
+    "ITPK": 55.28
+   }
+  },
+  "1": {
+   "n": 2,
+   "members": [
+    "Papua Pegunungan",
+    "Papua Tengah"
+   ],
+   "mean": {
+    "TPT": 2.62,
+    "RLS": 5.22,
+    "IPM": 57.78,
+    "TPAK": 83.62,
+    "UMP": 4285849.0,
+    "GINI": 34.1,
+    "ITPK": 18.8
+   }
+  },
+  "2": {
+   "n": 9,
+   "members": [
+    "Banten",
+    "DKI Jakarta",
+    "Jawa Barat",
+    "Kepulauan Riau",
+    "Papua",
+    "Papua Barat Daya",
+    "Papua Selatan",
+    "Sulawesi Selatan",
+    "Sulawesi Utara"
+   ],
+   "mean": {
+    "TPT": 6.21,
+    "RLS": 9.7,
+    "IPM": 76.19,
+    "TPAK": 67.21,
+    "UMP": 3748379.94,
+    "GINI": 38.38,
+    "ITPK": 73.07
+   }
+  },
+  "3": {
+   "n": 11,
+   "members": [
+    "Bali",
+    "Bengkulu",
+    "DI. Yogyakarta",
+    "Gorontalo",
+    "Jawa Tengah",
+    "Jawa Timur",
+    "Nusa Tenggara Barat",
+    "Nusa Tenggara Timur",
+    "Papua Barat",
+    "Sulawesi Barat",
+    "Sulawesi Tenggara"
+   ],
+   "mean": {
+    "TPT": 3.29,
+    "RLS": 8.77,
+    "IPM": 74.44,
+    "TPAK": 72.99,
+    "UMP": 2759329.88,
+    "GINI": 36.23,
+    "ITPK": 44.45
+   }
+  }
+ },
+ "kw_gini_island": {
+  "panel_A_190_user_script": {
+   "H": 89.05463097584867,
+   "p": 1.0614082646814704e-17,
+   "n": 190,
+   "k": 6,
+   "epsilon2": 0.47118852368173897
+  },
+  "panel_B_178": {
+   "H": 83.07891386217277,
+   "p": 1.9023222854054743e-16,
+   "n": 178,
+   "k": 6,
+   "epsilon2": 0.4693723947015411
+  },
+  "province_mean_B_38": {
+   "H": 21.202438079083695,
+   "p": 0.0007417306660313185,
+   "n": 38,
+   "k": 6,
+   "epsilon2": 0.573038867002262
+  },
+  "cross_section_2025_38": {
+   "H": 16.397372672508208,
+   "p": 0.0057965492706666824,
+   "n": 38,
+   "k": 6,
+   "epsilon2": 0.44317223439211373
+  }
+ },
+ "dunn_gini_island_province_mean": [
+  {
+   "a": "Jawa",
+   "b": "Kalimantan",
+   "p_raw": 0.00038982404199749965,
+   "p_holm": 0.005457536587964995
+  },
+  {
+   "a": "Jawa",
+   "b": "Sumatra",
+   "p_raw": 0.00019653772118588542,
+   "p_holm": 0.0029480658177882813
+  }
+ ],
+ "gini_island_medians_province_mean": {
+  "Jawa": 39.64,
+  "Kalimantan": 31.18,
+  "Maluku & Papua": 35.58,
+  "Sulawesi": 36.18,
+  "Sumatra": 31.45,
+  "Sunda Kecil": 36.4
+ },
+ "kw_gini_island_without_2022": {
+  "H": 18.91925977602683,
+  "p": 0.001989840555997306,
+  "n": 38,
+  "k": 6,
+  "epsilon2": 0.5113313452980225
+ },
+ "friedman_34_32": {
+  "n_provinces_stable": 34,
+  "n_provinces_32": 32,
+  "results_n32": {
+   "TPT": {
+    "chi2": 113.18,
+    "p": 1.529992248612318e-23,
+    "n": 32,
+    "k": 5,
+    "kendall_w": 0.884
+   },
+   "IPM": {
+    "chi2": 128.0,
+    "p": 1.0424770788566156e-26,
+    "n": 32,
+    "k": 5,
+    "kendall_w": 1.0
+   },
+   "RLS": {
+    "chi2": 127.81,
+    "p": 1.146980066993339e-26,
+    "n": 32,
+    "k": 5,
+    "kendall_w": 0.998
+   },
+   "TPAK": {
+    "chi2": 16.65,
+    "p": 0.0022581472708220556,
+    "n": 32,
+    "k": 5,
+    "kendall_w": 0.13
+   },
+   "LN_UMP": {
+    "chi2": 112.7,
+    "p": 1.9279689797446242e-23,
+    "n": 32,
+    "k": 5,
+    "kendall_w": 0.881
+   },
+   "GINI": {
+    "chi2": 36.88,
+    "p": 1.9025795843104825e-07,
+    "n": 32,
+    "k": 5,
+    "kendall_w": 0.288
+   },
+   "ITPK": {
+    "chi2": 20.0,
+    "p": 0.0004993992273873336,
+    "n": 32,
+    "k": 5,
+    "kendall_w": 0.156
+   }
+  },
+  "gini_n34": {
+   "chi2": 33.59,
+   "p": 9.046249416833443e-07,
+   "n": 34,
+   "k": 5,
+   "kendall_w": 0.247
+  },
+  "gini_without_2022_n32": {
+   "chi2": 38.44,
+   "p": 2.2808959889330847e-08,
+   "n": 32,
+   "k": 4,
+   "kendall_w": 0.4
+  }
+ },
+ "anomaly_scan_robust_z_gt6": [
+  [
+   "IPM",
+   "Papua",
+   2024,
+   10.82,
+   76.2
+  ],
+  [
+   "IPM",
+   "Papua Pegunungan",
+   2024,
+   -8.58,
+   -69.2
+  ],
+  [
+   "RLS",
+   "Papua Pegunungan",
+   2024,
+   -2.94,
+   -51.4
+  ],
+  [
+   "RLS",
+   "Papua",
+   2024,
+   2.67,
+   43.2
+  ],
+  [
+   "IPM",
+   "Papua Selatan",
+   2024,
+   5.85,
+   39.0
+  ],
+  [
+   "IPM",
+   "Papua Tengah",
+   2024,
+   -2.76,
+   -25.6
+  ],
+  [
+   "RLS",
+   "Papua Tengah",
+   2024,
+   -1.03,
+   -19.2
+  ],
+  [
+   "RLS",
+   "Papua Selatan",
+   2024,
+   1.23,
+   18.9
+  ],
+  [
+   "IPM",
+   "Papua Barat Daya",
+   2024,
+   2.18,
+   11.5
+  ],
+  [
+   "TPT",
+   "Papua",
+   2024,
+   2.32,
+   10.5
+  ],
+  [
+   "LN_UMP",
+   "Sumatera Barat",
+   2022,
+   -0.23,
+   -9.4
+  ],
+  [
+   "LN_UMP",
+   "Sumatera Utara",
+   2022,
+   -0.23,
+   -9.2
+  ],
+  [
+   "TPT",
+   "Papua Pegunungan",
+   2024,
+   -2.31,
+   -9.0
+  ],
+  [
+   "TPT",
+   "Kepulauan Riau",
+   2022,
+   -2.1,
+   -8.1
+  ]
+ ],
+ "models_cleaned": {
+  "n_pairs": 138,
+  "n_train": 100,
+  "n_test": 38,
+  "naive_2025": {
+   "r2": 0.947,
+   "mae": 0.195
+  },
+  "rf_2025": {
+   "r2": 0.89,
+   "mae": 0.326
+  },
+  "ridge_2025": {
+   "r2": 0.851,
+   "mae": 0.406
+  },
+  "lopo_rf": {
+   "r2": 0.929,
+   "mae": 0.255
+  },
+  "lopo_naive": {
+   "r2": 0.895,
+   "mae": 0.321
+  },
+  "corr_pred_change_vs_actual": 0.293,
+  "rf_importance": {
+   "l_TPT": 0.975,
+   "l_TPAK": 0.009,
+   "l_IPM": 0.004,
+   "l_RLS": 0.004,
+   "l_GINI": 0.003,
+   "l_LN_UMP": 0.003
+  },
+  "whatif_mean_dTPT": {
+   "UMP+10%": -0.006,
+   "UMP+30%": -0.009,
+   "RLS+0.5": -0.011,
+   "TPAK+3": -0.039,
+   "IPM+2": -0.03
+  }
+ },
+ "delta_regression": {
+  "n": 138,
+  "r2": 0.085,
+  "p": {
+   "const": 0.01,
+   "dLN_UMP(100x)": 0.033,
+   "dRLS": 0.079,
+   "dIPM": 0.507,
+   "dTPAK": 0.259
+  },
+  "beta": {
+   "const": -0.57,
+   "dLN_UMP(100x)": 0.0148,
+   "dRLS": 0.8682,
+   "dIPM": 0.2373,
+   "dTPAK": -0.02
+  },
+  "ci95": {
+   "const": [
+    -1.0014,
+    -0.1386
+   ],
+   "dLN_UMP(100x)": [
+    0.0012,
+    0.0284
+   ],
+   "dRLS": [
+    -0.1046,
+    1.8409
+   ],
+   "dIPM": [
+    -0.4686,
+    0.9432
+   ],
+   "dTPAK": [
+    -0.0549,
+    0.0149
+   ]
+  }
+ },
+ "desc_2025": {
+  "tpt_median": 4.19,
+  "tpt_p75": 5.46,
+  "corr_tpt": {
+   "TPAK": -0.65,
+   "RLS": 0.54,
+   "IPM": 0.38,
+   "UMP": 0.23,
+   "GINI": 0.17
+  },
+  "n_tpt_rls_above_median": 12
+ }
+}

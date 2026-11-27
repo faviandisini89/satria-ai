@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="SATRIA-AI: peta tekanan persaingan kerja 38 provinsi, simulasi skenario, dan rekomendasi kebijakan berbasis data dengan AI.">
+<title>SATRIA-AI: persaingan kerja 38 provinsi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e6b63'/%3E%3Cpath d='M8 21l5-6 4 3 7-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/AtkinsonHyperlegible-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/theme.js"></script>
+</head>
+<body data-level="simple">
+<a class="skip" href="#view">Lewati ke konten</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-peta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity=".25"/></symbol>
+  <symbol id="i-simulator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-rekomendasi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></symbol>
+  <symbol id="i-sejenis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M10 20V4M15 20v-7M20 20V8"/></symbol>
+  <symbol id="i-kerja" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h7"/><path d="M19 3v4M17 5h4" /></symbol>
+  <symbol id="i-metodologi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="rail" aria-label="Navigasi utama">
+    <div class="brand"><div class="brand-mark" aria-hidden="true">S</div><div><b>SATRIA-AI</b><span>Intelijen persaingan kerja</span></div></div>
+    <nav class="nav" id="nav" aria-label="Menu">
+      <div class="nav-label">Analisis</div>
+      <a href="#/peta" data-route="peta"><svg aria-hidden="true"><use href="#i-peta"/></svg><span>Peta dan rapor</span></a>
+      <a href="#/simulator" data-route="simulator"><svg aria-hidden="true"><use href="#i-simulator"/></svg><span>Simulator</span></a>
+      <div class="nav-label">Kebijakan</div>
+      <a href="#/rekomendasi" data-route="rekomendasi"><svg aria-hidden="true"><use href="#i-rekomendasi"/></svg><span>Rekomendasi AI</span></a>
+      <a href="#/sejenis" data-route="sejenis"><svg aria-hidden="true"><use href="#i-sejenis"/></svg><span>Provinsi sejenis</span></a>
+      <div class="nav-label">Publik</div>
+      <a href="#/kerja" data-route="kerja"><svg aria-hidden="true"><use href="#i-kerja"/></svg><span>Cari kerja</span></a>
+      <div class="nav-label">Tentang</div>
+      <a href="#/metodologi" data-route="metodologi"><svg aria-hidden="true"><use href="#i-metodologi"/></svg><span>Metodologi dan data</span></a>
+    </nav>
+    <div class="rail-foot">
+      <div class="status-chip" id="ai-status"><i class="dot off"></i><span>Memeriksa status AI</span></div>
+      <button class="btn sm ghost" id="role-btn" type="button" aria-label="Ganti peran"><span class="lbl-long">Ganti peran</span><span class="lbl-short">Peran</span></button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-brand"><div class="brand-mark" aria-hidden="true" style="width:30px;height:30px;font-size:.85rem">S</div>SATRIA-AI</div>
+      <div class="grow" style="max-width:380px">
+        <label class="sr" for="global-search">Cari provinsi</label>
+        <input class="input" id="global-search" list="prov-list" placeholder="Cari provinsi" autocomplete="off">
+        <datalist id="prov-list"></datalist>
+      </div>
+      <div class="seg" role="group" aria-label="Tingkat detail">
+        <button type="button" id="mode-simple" aria-pressed="true">Sederhana</button>
+        <button type="button" id="mode-detail" aria-pressed="false">Detail</button>
+      </div>
+      <button class="btn sm ghost" id="theme-btn" type="button" aria-label="Ganti tema terang atau gelap"><svg aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <button class="btn sm ghost" id="tour-btn" type="button" aria-label="Panduan singkat"><svg aria-hidden="true"><use href="#i-help"/></svg></button>
+      <a class="btn sm ghost" href="#/metodologi" id="about-link">Tentang data</a>
+    </header>
+    <main class="view" id="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<nav class="bottomnav" aria-label="Menu utama">
+  <a href="#/peta" data-route="peta"><svg aria-hidden="true"><use href="#i-peta"/></svg>Peta</a>
+  <a href="#/simulator" data-route="simulator"><svg aria-hidden="true"><use href="#i-simulator"/></svg>Simulasi</a>
+  <a href="#/rekomendasi" data-route="rekomendasi"><svg aria-hidden="true"><use href="#i-rekomendasi"/></svg>Rekomendasi</a>
+  <a href="#/sejenis" data-route="sejenis"><svg aria-hidden="true"><use href="#i-sejenis"/></svg>Sejenis</a>
+  <a href="#/kerja" data-route="kerja"><svg aria-hidden="true"><use href="#i-kerja"/></svg>Cari kerja</a>
+</nav>
+
+<dialog id="role-dialog" aria-labelledby="role-title">
+  <h2 id="role-title" style="font-size:1.5rem">Selamat datang di SATRIA-AI</h2>
+  <p class="muted" style="margin-top:8px">Pilih peran supaya tampilan awal sesuai kebutuhan. Anda bisa menggantinya kapan saja.</p>
+  <div class="role-grid">
+    <button class="role-card" type="button" data-role="pemerintah"><b>Saya perencana daerah</b><span>Bappeda, Disnaker, Dewan Pengupahan. Mulai dari peta, simulasi, dan rekomendasi kebijakan.</span></button>
+    <button class="role-card" type="button" data-role="pencari"><b>Saya pencari kerja</b><span>Lulusan baru atau pekerja. Mulai dari perbandingan persaingan kerja antar provinsi.</span></button>
+  </div>
+</dialog>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<div id="pop-root"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
