@@ -13,6 +13,12 @@ const ROUTES = {
   peta: [overview, "Peta dan rapor"], simulator: [simulator, "Simulator"], rekomendasi: [copilot, "Rekomendasi AI"],
   sejenis: [peers, "Provinsi sejenis"], kerja: [jobs, "Cari kerja"], metodologi: [method, "Metodologi dan data"],
 };
+const ROLE_ROUTES = {
+  pemerintah: new Set(["peta", "simulator", "rekomendasi", "sejenis", "metodologi"]),
+  pencari: new Set(["kerja", "peta", "metodologi"]),
+};
+const defaultRoute = (role) => (role === "pencari" ? "kerja" : "peta");
+const allowedRoutes = (role) => ROLE_ROUTES[role] || ROLE_ROUTES.pemerintah;
 const view = document.getElementById("view");
 let cleanup = null;
 let renderToken = 0;
@@ -39,7 +45,8 @@ const ctx = {
 
 async function navigate() {
   const { route, params } = parseHash();
-  if (!route) { ctx.go(S.get("role") === "pencari" ? "kerja" : "peta"); return; }
+  const role = S.get("role");
+  if (!route || !allowedRoutes(role).has(route)) { ctx.go(defaultRoute(role)); return; }
   const p = params.get("p");
   if (p && S.get("provinces").some((x) => x.nama === p) && S.get("sel") !== p) S.set("sel", p);
   const token = ++renderToken;
@@ -62,6 +69,19 @@ async function navigate() {
   }
 }
 
+function applyRoleNav(role) {
+  const allowed = allowedRoutes(role);
+  document.body.dataset.role = role || "pemerintah";
+  document.querySelectorAll("[data-route]").forEach((a) => { a.hidden = !allowed.has(a.dataset.route); });
+  document.querySelectorAll("#nav .nav-label").forEach((lbl) => {
+    let any = false;
+    for (let el = lbl.nextElementSibling; el && !el.classList.contains("nav-label"); el = el.nextElementSibling) {
+      if (el.matches("[data-route]") && !el.hidden) { any = true; break; }
+    }
+    lbl.hidden = !any;
+  });
+}
+
 function setMode(mode) {
   S.set("mode", mode);
   document.body.dataset.level = mode;
@@ -77,7 +97,7 @@ function setTheme(t) {
 const TOUR = [
   { target: "#map-card", title: "Peta provinsi", text: "Setiap wilayah adalah satu provinsi di Indonesia. Warna gelap berarti persaingan kerja lebih ketat. Klik provinsi untuk melihat rapornya." },
   { target: "#rapor", title: "Rapor provinsi", text: "Skor, peringkat, masalah utama, dan tren muncul di sini. Dari sini Anda bisa mencoba skenario atau membuat rekomendasi." },
-  { target: "#nav", title: "Menu", text: "Simulator mencoba skenario, Rekomendasi AI menyusun draf kebijakan, Provinsi sejenis membandingkan, dan Cari kerja untuk pencari kerja." },
+  { target: "#nav", title: "Menu", text: "Simulator mencoba skenario, Rekomendasi AI menyusun draf kebijakan, dan Provinsi sejenis membandingkan antar daerah." },
 ];
 
 function runTour() {
@@ -106,6 +126,8 @@ function fatal(message) {
 
 async function boot() {
   setMode(S.get("mode"));
+  applyRoleNav(S.get("role"));
+  S.on("role", applyRoleNav);
   try {
     const [meta, provinces] = await Promise.all([api.get("/api/meta"), api.get("/api/provinces?year=2025")]);
     S.set("meta", meta);

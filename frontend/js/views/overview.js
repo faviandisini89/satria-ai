@@ -196,7 +196,9 @@ export async function render(root, ctx) {
         <div><div class="small" style="font-weight:700;margin-bottom:4px">Tren pengangguran terbuka (TPT)</div>${raw(sparkline(d.tren.tahun, d.tren.tpt))}
           <div class="tiny muted">${ch === null ? "Tren lima tahun tidak sebanding karena perubahan wilayah." : `Perubahan 2021 ke 2025: ${signed(ch, 2)} poin persen.`}</div></div>
         ${d.catatan_data.length ? html`<div class="notes">${d.catatan_data.map((n) => html`<div class="callout warn tiny"><b>Catatan data</b>${n}</div>`)}</div>` : ""}
-        <div class="row noprint" style="margin-top:16px"><button class="btn" type="button" data-go="simulator">Coba skenario</button><button class="btn primary" type="button" data-go="rekomendasi">Buat rekomendasi</button><button class="btn ghost" type="button" data-go="sejenis">Provinsi sejenis</button></div>`);
+        ${S.get("role") === "pencari"
+          ? html`<div class="row noprint" style="margin-top:16px"><button class="btn primary" type="button" data-go="kerja">Cari provinsi tujuan</button></div>`
+          : html`<div class="row noprint" style="margin-top:16px"><button class="btn" type="button" data-go="simulator">Coba skenario</button><button class="btn primary" type="button" data-go="rekomendasi">Buat rekomendasi</button><button class="btn ghost" type="button" data-go="sejenis">Provinsi sejenis</button></div>`}`);
     } catch (e) {
       mount(el, errorState("Rapor gagal dimuat", e.message));
       el.querySelector("[data-retry]").addEventListener("click", renderRapor);

@@ -89,3 +89,30 @@ class PdfIn(BaseModel):
     sumber: Literal["ai", "aturan"]
     model: Optional[str] = Field(default=None, max_length=80)
     skenario: Optional[ScenarioIn] = None
+
+
+class JobRecommendIn(BaseModel):
+    asal: str = Field(min_length=2, max_length=60)
+    pendidikan: Literal["sma", "dip", "s1"]
+    bidang: str = Field(min_length=2, max_length=120)
+
+
+class JobRoleItem(BaseModel):
+    posisi: str = Field(description="Concrete job title suitable for the field and education")
+    provinsi_cocok: str = Field(description="Province name chosen from the provided list")
+    alasan: str = Field(description="Why this role fits the province profile and user background")
+    keterampilan: list[str] = Field(min_length=2, max_length=4)
+    kata_kunci: str = Field(description="Short 2-4 word search keyword for job portals")
+
+
+class JobRecommendOut(BaseModel):
+    ringkasan: str
+    rekomendasi_posisi: list[JobRoleItem] = Field(min_length=3, max_length=5)
+    tips_lamaran: str
+
+
+class JobChatIn(BaseModel):
+    asal: str = Field(min_length=2, max_length=60)
+    pendidikan: Literal["sma", "dip", "s1"]
+    bidang: str = Field(default="", max_length=120)
+    pesan: list[ChatMessage] = Field(min_length=1, max_length=40)

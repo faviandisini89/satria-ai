@@ -20,11 +20,11 @@ from .ai.copilot import Copilot, normalize_chat
 from .ai.gemini import GeminiClient
 from .config import ROOT, Settings, load_settings
 from .pdf import render_pdf
-from .schemas import BriefIn, ChatIn, MobilityIn, PdfIn, SimulateIn
+from .schemas import BriefIn, ChatIn, JobChatIn, JobRecommendIn, MobilityIn, PdfIn, SimulateIn
 
 FRONTEND = ROOT / "frontend"
 REPORT = ROOT / "data" / "analysis_results.json"
-GUARDED = ("/api/copilot/", "/api/brief/")
+GUARDED = ("/api/copilot/", "/api/brief/", "/api/jobs/")
 
 
 class RateLimiter:
@@ -132,6 +132,18 @@ def create_app(settings: Optional[Settings] = None, transport: Optional[httpx.As
     @app.post("/api/mobility")
     def mobility(body: MobilityIn):
         return A.mobility(bundle, known(body.asal), body.pendidikan)
+
+    @app.post("/api/jobs/recommend")
+    async def recommend_jobs(body: JobRecommendIn):
+        return await copilot.recommend_jobs(known(body.asal), body.pendidikan, body.bidang.strip())
+
+    @app.post("/api/jobs/chat")
+    async def job_chat(body: JobChatIn):
+        try:
+            normalize_chat(body.pesan, s.max_chat_turns * 2)
+        except ValueError as e:
+            raise HTTPException(422, str(e))
+        return await copilot.job_chat(known(body.asal), body.pendidikan, body.bidang.strip(), body.pesan)
 
     @app.post("/api/copilot/brief")
     async def brief(body: BriefIn):

@@ -8,8 +8,9 @@ from typing import Optional
 from pydantic import ValidationError
 
 from .. import analytics as A
+from .. import constants as C
 from ..config import Settings
-from ..schemas import ChatMessage, PolicyBrief
+from ..schemas import ChatMessage, JobRecommendOut, PolicyBrief
 from . import fallback as F
 from .gemini import AIError, GeminiClient, gemini_schema
 from .grounding import validate_brief, validate_reply
@@ -132,3 +133,124 @@ class Copilot:
                 "validasi": {"lolos": False, "angka_diperiksa": rep.checked, "masalah": issues},
                 "pemberitahuan": "Beberapa angka dalam jawaban ini tidak dapat dicocokkan dengan data. Periksa sebelum dipakai.",
                 "latensi_ms": int((time.monotonic() - started) * 1000)}
+
+    async def recommend_jobs(self, origin: str, education: str, bidang: str) -> dict:
+        started = time.monotonic()
+        mob = A.mobility(self.b, origin, education)
+        targets = mob["tujuan"] or [mob["asal"]]
+        edu_label = C.EDUCATION.get(education, education)
+
+        def fallback(notice: Optional[str] = None) -> dict:
+            roles = []
+            level = {"sma": "Operator / Staf Pemula", "dip": "Teknisi / Staf Madya", "s1": "Analis / Spesialis"}.get(education, "Staf")
+            for i, t in enumerate(targets[:3]):
+                roles.append({
+                    "posisi": f"{level} {bidang}" if i == 0 else (f"Koordinator {bidang}" if i == 1 else f"Asisten Operasional {bidang}"),
+                    "provinsi_cocok": t["nama"],
+                    "alasan": f"Persaingan di {t['nama']} berstatus {t['status']} (ITPK {t['itpk']:.0f}, UMP Rp {t['ump']:.2f} jt) sehingga peluang masuk di bidang {bidang} relatif terbuka.",
+                    "keterampilan": [f"Dasar {bidang}", "Komunikasi & kerja tim", "Pengolahan data / administrasi"],
+                    "kata_kunci": f"{bidang} {level.split('/')[0].strip()}".strip()[:40],
+                })
+            return {
+                "bidang": bidang,
+                "pendidikan": edu_label,
+                "sumber": "aturan",
+                "model": None,
+                "pemberitahuan": notice,
+                "hasil": {
+                    "ringkasan": f"Rekomendasi awal posisi di bidang {bidang} untuk lulusan {edu_label} dengan target utama {', '.join(t['nama'] for t in targets)}.",
+                    "rekomendasi_posisi": roles,
+                    "tips_lamaran": "Sesuaikan CV dengan kata kunci posisi di atas, lalu cek lowongan aktif langsung melalui tautan portal kerja resmi di bawah setiap kartu.",
+                },
+                "latensi_ms": int((time.monotonic() - started) * 1000),
+            }
+
+        if not self.s.ai_enabled:
+            return fallback("Kunci API Gemini belum diatur di server, jadi rekomendasi peran disusun dengan aturan baku.")
+
+        prov_lines = "\n".join(
+            f"- {t['nama']}: status {t['status']}, ITPK {t['itpk']:.1f}, UMP Rp {t['ump']:.2f} juta"
+            for t in targets
+        )
+        system = (
+            "Anda asisten karier berbasis data pasar kerja Indonesia. "
+            "Tugas Anda memberi rekomendasi POSISI/PERAN KERJA yang realistis untuk bidang dan pendidikan pengguna di provinsi tujuan yang diberikan. "
+            "JANGAN mengarang nama perusahaan, gaji pasti, atau mengklaim ada lowongan aktif tertentu. "
+            "Gunakan bahasa Indonesia yang ringkas, praktis, dan ramah pencari kerja."
+        )
+        user_msg = (
+            f"Provinsi asal: {mob['asal']['nama']}\n"
+            f"Pendidikan terakhir: {edu_label}\n"
+            f"Bidang pekerjaan diminati: {bidang}\n"
+            f"Provinsi tujuan potensial:\n{prov_lines}\n\n"
+            "Berikan 3 sampai 5 rekomendasi posisi kerja yang sesuai beserta kata kunci singkat untuk dicari di portal lowongan."
+        )
+        try:
+            res = await self.client.generate(
+                system=system,
+                contents=[_content("user", user_msg)],
+                schema=gemini_schema(JobRecommendOut),
+                temperature=0.3,
+                max_output_tokens=1500,
+            )
+            parsed = JobRecommendOut.model_validate_json(_strip_fences(res.text)).model_dump()
+            return {
+                "bidang": bidang,
+                "pendidikan": edu_label,
+                "sumber": "ai",
+                "model": self.s.gemini_model,
+                "pemberitahuan": None,
+                "hasil": parsed,
+                "latensi_ms": int((time.monotonic() - started) * 1000),
+            }
+        except (AIError, ValidationError, ValueError) as e:
+            msg = e.user_message if isinstance(e, AIError) else "Jawaban AI tidak sesuai format."
+            return fallback(f"{msg} Rekomendasi peran disusun dengan aturan baku.")
+
+    async def job_chat(self, origin: str, education: str, bidang: str, messages: list[ChatMessage]) -> dict:
+        started = time.monotonic()
+        contents = normalize_chat(messages, self.s.max_chat_turns * 2)
+        question = contents[-1]["parts"][0]["text"]
+        mob = A.mobility(self.b, origin, education)
+        targets = mob["tujuan"] or [mob["asal"]]
+        edu_label = C.EDUCATION.get(education, education)
+        bidang_txt = bidang.strip() or "umum"
+
+        def fb(notice: str) -> dict:
+            top = targets[0]
+            reply = (
+                f"Berdasarkan data pasar kerja untuk lulusan {edu_label} di bidang {bidang_txt}, "
+                f"provinsi asal {mob['asal']['nama']} memiliki ITPK {mob['asal']['itpk']:.0f} ({mob['asal']['status']}, UMP Rp {mob['asal']['ump']:.2f} jt). "
+                f"Target utama yang lebih longgar adalah {', '.join(t['nama'] for t in targets[:3])} "
+                f"(misalnya {top['nama']} dengan ITPK {top['itpk']:.0f} dan UMP Rp {top['ump']:.2f} jt). "
+                "Fokuskan CV pada keterampilan inti yang terukur, siapkan portofolio/sertifikat relevan, "
+                "dan gunakan tautan portal kerja (Karirhub, JobStreet, LinkedIn, Glints) untuk mengecek lowongan aktif."
+            )
+            return {"balasan": reply, "sumber": "aturan", "model": None, "pemberitahuan": notice,
+                    "latensi_ms": int((time.monotonic() - started) * 1000)}
+
+        if not self.s.ai_enabled:
+            return fb("Kunci API Gemini belum diatur di server, jadi jawaban disusun dengan aturan baku.")
+
+        prov_lines = "\n".join(
+            f"- {t['nama']}: status {t['status']}, ITPK {t['itpk']:.1f}, UMP Rp {t['ump']:.2f} jt"
+            for t in targets
+        )
+        system = (
+            "Anda konsultan karier dan ketenagakerjaan Indonesia untuk pencari kerja.\n"
+            f"Konteks pengguna:\n"
+            f"- Provinsi asal: {mob['asal']['nama']} (ITPK {mob['asal']['itpk']:.1f}, status {mob['asal']['status']}, UMP Rp {mob['asal']['ump']:.2f} jt)\n"
+            f"- Pendidikan terakhir: {edu_label}\n"
+            f"- Bidang diminati: {bidang_txt}\n"
+            f"- Provinsi tujuan potensial dari data:\n{prov_lines}\n\n"
+            "Aturan: Jawab pertanyaan pengguna secara praktis, empatik, dan ringkas dalam bahasa Indonesia "
+            "(strategi melamar, CV, persiapan skill, atau perbandingan provinsi tujuan). "
+            "JANGAN mengarang nama perusahaan tertentu, nomor kontak HR, atau mengklaim ada lowongan aktif spesifik. "
+            "Jika ditanya di luar topik karier/pekerjaan/mobilitas kerja, arahkan kembali dengan sopan."
+        )
+        try:
+            res = await self.client.generate(system=system, contents=contents, temperature=0.35, max_output_tokens=1200)
+            return {"balasan": res.text.strip(), "sumber": "ai", "model": self.s.gemini_model,
+                    "pemberitahuan": None, "latensi_ms": int((time.monotonic() - started) * 1000)}
+        except AIError as e:
+            return fb(f"{e.user_message} Jawaban disusun dengan aturan baku.")

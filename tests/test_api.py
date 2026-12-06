@@ -55,6 +55,9 @@ def test_peers_mobility(plain_client):
     assert len(plain_client.get("/api/peers/Banten").json()["sejenis"]) == 3
     assert plain_client.post("/api/mobility", json={"asal": "Banten", "pendidikan": "sma"}).status_code == 200
     assert plain_client.post("/api/mobility", json={"asal": "Banten", "pendidikan": "x"}).status_code == 422
+    j = plain_client.post("/api/jobs/recommend", json={"asal": "Banten", "pendidikan": "s1", "bidang": "IT & Software"})
+    assert j.status_code == 200 and j.json()["sumber"] == "aturan" and len(j.json()["hasil"]["rekomendasi_posisi"]) >= 3
+    assert plain_client.post("/api/jobs/recommend", json={"asal": "Banten", "pendidikan": "s1", "bidang": "x"}).status_code == 422
 
 
 def test_brief_and_chat_fallback_endpoints(plain_client):
