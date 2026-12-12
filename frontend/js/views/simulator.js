@@ -29,7 +29,7 @@ export async function render(root, ctx) {
           ${SLIDERS.map((s) => html`<div class="range-row"><div class="range-head"><label for="sl-${s.key}">${s.label}</label><output id="o-${s.key}" for="sl-${s.key}">0 ${s.unit}</output></div>
             <input type="range" id="sl-${s.key}" data-key="${s.key}" min="${s.min}" max="${s.max}" step="${s.step}" value="0"><div class="hint">${s.hint}</div></div>`)}
           <div><div class="small" style="font-weight:700;margin-bottom:6px">Contoh isian <span class="muted" style="font-weight:400">(bukan anjuran)</span></div>
-            <div class="chips">${PRESETS.map(([l], i) => html`<button type="button" data-preset="${i}">${l}</button>`)}</div></div>
+            <div class="chips" id="sim-presets">${PRESETS.map(([l], i) => html`<button type="button" data-preset="${i}">${l}</button>`)}</div></div>
           <div class="row"><button class="btn primary" type="button" id="run">Jalankan simulasi</button><button class="btn" type="button" id="reset">Atur ulang</button></div>
         </div></section>
       <div id="out"><div class="empty"><b>Belum ada hasil</b>Pilih provinsi, atur geser di kiri, lalu tekan Jalankan simulasi.</div></div>
