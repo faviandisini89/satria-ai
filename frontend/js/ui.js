@@ -74,17 +74,36 @@ export function initTerms(glossary) {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 }
 
+let activeTourCleanup = null;
+
 export function startTour(steps, onDone) {
+  activeTourCleanup?.();
   let i = 0;
   let box = null;
   let hl = null;
+  const key = (e) => { if (e.key === "Escape") end(); };
+  const onBodyClick = (e) => {
+    const a = e.target.closest?.(".tour [data-act]");
+    if (!a) return;
+    if (a.dataset.act === "next") { if (i < steps.length - 1) { i++; show(); } else end(); }
+    else if (a.dataset.act === "prev") { i--; show(); }
+    else end();
+  };
   const end = () => {
     box?.remove();
     hl?.classList.remove("tour-hl");
     document.removeEventListener("keydown", key);
+    document.body.removeEventListener("click", onBodyClick);
+    activeTourCleanup = null;
     onDone?.();
   };
-  const key = (e) => { if (e.key === "Escape") end(); };
+  activeTourCleanup = () => {
+    box?.remove();
+    hl?.classList.remove("tour-hl");
+    document.removeEventListener("keydown", key);
+    document.body.removeEventListener("click", onBodyClick);
+    activeTourCleanup = null;
+  };
   const show = () => {
     hl?.classList.remove("tour-hl");
     const s = steps[i];
@@ -107,7 +126,8 @@ export function startTour(steps, onDone) {
       const r = hl.getBoundingClientRect();
       const bw = box.offsetWidth, bh = box.offsetHeight;
       const below = r.bottom + 14 + bh < window.innerHeight;
-      box.style.top = Math.max(8, below ? r.bottom + 14 : r.top - bh - 14) + "px";
+      const rawTop = below ? r.bottom + 14 : r.top - bh - 14;
+      box.style.top = Math.max(8, Math.min(window.innerHeight - bh - 8, rawTop)) + "px";
       box.style.left = Math.max(8, Math.min(window.innerWidth - bw - 8, r.left)) + "px";
     } else {
       box.style.top = "20%";
@@ -116,12 +136,6 @@ export function startTour(steps, onDone) {
     box.querySelector("[data-act=next]").focus();
   };
   document.addEventListener("keydown", key);
-  document.body.addEventListener("click", function handler(e) {
-    const a = e.target.closest?.(".tour [data-act]");
-    if (!a) return;
-    if (a.dataset.act === "next") { if (i < steps.length - 1) { i++; show(); } else { document.body.removeEventListener("click", handler); end(); } }
-    else if (a.dataset.act === "prev") { i--; show(); }
-    else { document.body.removeEventListener("click", handler); end(); }
-  });
+  document.body.addEventListener("click", onBodyClick);
   show();
 }

@@ -34,6 +34,10 @@ class RateLimiter:
 
     def check(self, key: str) -> Optional[int]:
         now = time.monotonic()
+        if len(self.hits) > 500:
+            stale = [k for k, dq in self.hits.items() if not dq or now - dq[-1] > 60]
+            for k in stale:
+                del self.hits[k]
         q = self.hits[key]
         while q and now - q[0] > 60:
             q.popleft()
@@ -41,6 +45,18 @@ class RateLimiter:
             return max(1, int(60 - (now - q[0])))
         q.append(now)
         return None
+
+
+def _client_ip(request: Request) -> str:
+    host = request.client.host if request.client else "local"
+    if host in ("127.0.0.1", "::1"):
+        fwd = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+        if fwd:
+            return fwd
+        real = request.headers.get("x-real-ip", "").strip()
+        if real:
+            return real
+    return host
 
 
 def create_app(settings: Optional[Settings] = None, transport: Optional[httpx.AsyncBaseTransport] = None,
@@ -56,15 +72,18 @@ def create_app(settings: Optional[Settings] = None, transport: Optional[httpx.As
     @app.middleware("http")
     async def guard(request: Request, call_next):
         if request.method == "POST" and request.url.path.startswith(GUARDED):
-            wait = limiter.check(request.client.host if request.client else "local")
+            wait = limiter.check(_client_ip(request))
             if wait is not None:
                 return JSONResponse({"detail": f"Terlalu banyak permintaan. Coba lagi dalam {wait} detik."}, status_code=429,
                                     headers={"Retry-After": str(wait)})
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
         response.headers["Content-Security-Policy"] = ("default-src 'self'; style-src 'self' 'unsafe-inline'; "
-                                                       "img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'")
+                                                       "img-src 'self' data:; connect-src 'self'; object-src 'none'; "
+                                                       "base-uri 'self'; form-action 'self'; frame-ancestors 'none'")
         return response
 
     @app.exception_handler(A.NotFound)

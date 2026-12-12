@@ -136,6 +136,7 @@ class Copilot:
 
     async def recommend_jobs(self, origin: str, education: str, bidang: str) -> dict:
         started = time.monotonic()
+        bidang = re.sub(r"[\r\n\t\x00-\x1f\x7f]+", " ", bidang).strip()[:120]
         mob = A.mobility(self.b, origin, education)
         targets = mob["tujuan"] or [mob["asal"]]
         edu_label = C.EDUCATION.get(education, education)
@@ -214,7 +215,7 @@ class Copilot:
         mob = A.mobility(self.b, origin, education)
         targets = mob["tujuan"] or [mob["asal"]]
         edu_label = C.EDUCATION.get(education, education)
-        bidang_txt = bidang.strip() or "umum"
+        bidang_txt = re.sub(r"[\r\n\t\x00-\x1f\x7f]+", " ", bidang).strip()[:120] or "umum"
 
         def fb(notice: str) -> dict:
             top = targets[0]

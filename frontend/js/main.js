@@ -100,7 +100,25 @@ const TOUR = [
   { target: "#nav", title: "Menu", text: "Simulator mencoba skenario, Rekomendasi AI menyusun draf kebijakan, dan Provinsi sejenis membandingkan antar daerah." },
 ];
 
+const TOUR_PENCARI = [
+  { target: "#job-prov", title: "1. Pilih provinsi asal", text: "Pilih provinsi tempat Anda tinggal saat ini sebagai pembanding untuk mencari daerah dengan persaingan kerja lebih longgar." },
+  { target: "#job-edu", title: "2. Pilih pendidikan terakhir", text: "Tentukan jenjang pendidikan terakhir Anda (SMA/SMK, Diploma, atau S1+) agar rekomendasi provinsi dan posisi kerja sesuai." },
+  { target: "#job-field", title: "3. Pilih bidang pekerjaan", text: "Pilih bidang yang diminati (atau pilih 'Lainnya' untuk mengetik sendiri) supaya AI menyarankan posisi kerja yang relevan." },
+  { target: "#go", title: "4. Cari provinsi & lowongan", text: "Klik tombol ini untuk melihat 3 provinsi tujuan terbaik, rekomendasi posisi dari AI, dan tautan langsung ke Karirhub, JobStreet, LinkedIn, serta Glints." },
+  { target: "#out", title: "5. Hasil rekomendasi provinsi", text: "Daftar 3 provinsi tujuan dengan persaingan lebih longgar akan muncul di area ini lengkap dengan tombol 'Lihat rapor'." },
+  { target: "#job-chat-card", title: "6. Konsultasi Karier AI", text: "Butuh saran soal CV, skill, atau bingung memilih daerah tujuan? Gunakan kotak chat ini untuk berkonsultasi langsung dengan AI." },
+  { target: "#job-chips", title: "Pertanyaan cepat", text: "Klik salah satu tombol contoh pertanyaan di sini jika ingin langsung memulai konsultasi tanpa mengetik dari awal." },
+  { target: "#job-chat-send", title: "Kirim pertanyaan", text: "Ketik pertanyaan Anda di kolom sebelah kiri lalu tekan tombol Kirim untuk mendapat jawaban dari AI." },
+  { target: "#role-btn", title: "Ganti peran kapan saja", text: "Jika ingin melihat tampilan Perencana Daerah (peta, simulator, dan policy brief), klik tombol ini kapan saja." },
+];
+
 function runTour() {
+  if (S.get("role") === "pencari") {
+    if (parseHash().route !== "kerja") { ctx.go("kerja"); setTimeout(runTour, 500); return; }
+    const visible = TOUR_PENCARI.filter((s) => { const el = document.querySelector(s.target); return el && el.offsetParent !== null; });
+    startTour(visible.length ? visible : TOUR_PENCARI.slice(0, 1), () => localStorage.setItem("satria.tour.pencari", "1"));
+    return;
+  }
   if (parseHash().route !== "peta") { ctx.go("peta"); setTimeout(runTour, 700); return; }
   const visible = TOUR.filter((s) => { const el = document.querySelector(s.target); return el && el.offsetParent !== null; });
   startTour(visible.length ? visible : TOUR.slice(0, 1), () => localStorage.setItem("satria.tour", "1"));
@@ -116,6 +134,7 @@ function chooseRole() {
     S.set("role", b.dataset.role);
     dlg.close();
     ctx.go(b.dataset.role === "pencari" ? "kerja" : "peta");
+    if (b.dataset.role === "pencari" && !localStorage.getItem("satria.tour.pencari")) setTimeout(runTour, 600);
     if (b.dataset.role === "pemerintah" && !localStorage.getItem("satria.tour")) setTimeout(runTour, 900);
   });
 }
@@ -156,7 +175,11 @@ async function boot() {
   window.addEventListener("online", () => toast("Koneksi pulih."));
   window.addEventListener("offline", () => toast("Anda sedang offline. Beberapa fitur tidak akan berjalan.", "err"));
 
-  if (!S.get("role")) { await navigate(); chooseRole(); } else await navigate();
+  if (!S.get("role")) { await navigate(); chooseRole(); }
+  else {
+    await navigate();
+    if (S.get("role") === "pencari" && !localStorage.getItem("satria.tour.pencari")) setTimeout(runTour, 700);
+  }
 }
 
 document.addEventListener("click", (e) => { if (e.target.closest("[data-reload]")) location.reload(); });
